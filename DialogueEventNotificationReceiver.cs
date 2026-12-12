@@ -59,15 +59,12 @@ namespace DialogueSystemTools
             if (message == null) return;
 
             var pauseTimeline = message.pauseTimeline;
-            var conversation = message.conversation;
-            var dialogueEntry = message.dialogueEntry;
-
-            conversation ??= Utility.FindConversation(DialogueManager.instance.initialDatabase.conversations, message.conversationGuid);
-            dialogueEntry ??= Utility.FindDialogueEntry(conversation, message.dialogueEntryGuid);
+            message.conversation ??= Utility.FindConversation(DialogueManager.instance.initialDatabase.conversations, message.conversationGuid);
+            message.dialogueEntry ??= Utility.FindDialogueEntry(message.conversation, message.dialogueEntryGuid);
 
             var root = origin.GetGraph().GetRootPlayable(0);
 
-            StartConversation(root, conversation.Title, dialogueEntry.id, pauseTimeline);
+            StartConversation(root, message.conversation.Title, message.dialogueEntry.id, pauseTimeline);
         }
     }
 }

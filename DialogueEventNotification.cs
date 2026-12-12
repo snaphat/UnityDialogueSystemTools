@@ -26,15 +26,6 @@ namespace DialogueSystemTools
         [NonSerialized]
         public DialogueEntry dialogueEntry = null;
 
-        public void Awake()
-        {
-            if (Application.isPlaying)
-            {
-                conversation = Utility.FindConversation(DialogueManager.instance.initialDatabase.conversations, conversationGuid);
-                dialogueEntry = Utility.FindDialogueEntry(conversation, dialogueEntryGuid);
-            }
-        }
-
         PropertyName INotification.id { get { return new PropertyName(); } }
 
         // Retroactive = false, TriggerOnce = false, TriggerInEditMode = false 
